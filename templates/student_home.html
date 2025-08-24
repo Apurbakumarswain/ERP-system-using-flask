@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+        }
+        .sidebar {
+            width: 220px;
+            background-color: #2c3e50;
+            height: 100vh;
+            color: white;
+            padding-top: 20px;
+            position: fixed;
+        }
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        .sidebar a {
+            display: block;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #34495e;
+        }
+        .main-content {
+            margin-left: 220px;
+            padding: 20px;
+            flex: 1;
+        }
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .card {
+            flex: 1 1 calc(50% - 15px);
+            min-width: 200px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+        }
+        .progress {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            height: 20px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 20px;
+            text-align: center;
+            color: white;
+            font-size: 12px;
+        }
+        .bg-warning { background-color: orange; }
+        .bg-success { background-color: green; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Welcome, {{ user }}</h2>
+        <a href="#">Profile</a>
+        <a href="#">Semester Registration</a>
+        <a href="#">Semester Form Fill Up</a>
+        <a href="#">Dues</a>
+        <a href="#">Attendance</a>
+        <a href="#">Semester Results</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+    <div class="main-content">
+        <h1>Student Dashboard</h1>
+
+        <div class="card-container">
+            <div class="card" style="background-color:#17a2b8; color:white;">
+                <h3>Attendance Details</h3>
+                <a href="#" style="color:white;">More info →</a>
+            </div>
+            <div class="card" style="background-color:#28a745; color:white;">
+                <h3>Exam</h3>
+                <a href="#" style="color:white;">More info →</a>
+            </div>
+            <div class="card" style="background-color:#6c757d; color:white;">
+                <h3>Proctor</h3>
+                <a href="#" style="color:white;">More info →</a>
+            </div>
+            <div class="card" style="background-color:#ffc107; color:white;">
+                <h3>Due Amount</h3>
+                <a href="#" style="color:white;">More info →</a>
+            </div>
+        </div>
+
+        <h2>Attendance Summary</h2>
+        <div>
+            <p><b>Theory Attendance</b></p>
+            <div class="progress">
+                <div class="progress-bar bg-warning" role="progressbar" 
+                     style="width: {{ theory_attendance }}%;">
+                    {{ theory_attendance }}%
+                </div>
+            </div>
+            <p><b>Lab Attendance</b></p>
+            <div class="progress">
+                <div class="progress-bar bg-success" role="progressbar" 
+                     style="width: {{ lab_attendance }}%;">
+                    {{ lab_attendance }}%
+                </div>
+            </div>
+            <p><b>Total Attendance</b></p>
+            <div class="progress">
+                <div class="progress-bar bg-warning" role="progressbar" 
+                     style="width: {{ total_attendance }}%;">
+                    {{ total_attendance }}%
+                </div>
+            </div>
+        </div>
+
+        <p>
+            {% if total_attendance >= 75 %}
+                Good Attendance.
+            {% elif total_attendance >= 60 %}
+                Fair Attendance.
+            {% else %}
+                Poor Attendance.
+            {% endif %}
+        </p>
+    </div>
+
+</body>
+</html>
